@@ -1,7 +1,0 @@
-Flask
-Flask-SQLAlchemy
-flask_login
-gunicorn
-psycopg2-binary
-flask_wtf
-wtforms
