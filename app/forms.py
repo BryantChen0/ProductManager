@@ -3,6 +3,7 @@ from wtforms import StringField, PasswordField, SubmitField, FloatField, Integer
 from wtforms.validators import DataRequired, Email, EqualTo, Length, ValidationError
 from app.models import User
 
+#form and validation layer, use the WTForm to define the field type and validation rule.
 class login_form(FlaskForm):
     username = StringField("Username", validators=[DataRequired()])
     password = PasswordField("Password", validators=[DataRequired()])
@@ -19,12 +20,12 @@ class register_form(FlaskForm):
     def validate_username(self, username):
         user = User.query.filter_by(username = username.data).first()
         if user is not None:
-            return ValidationError("Username exist")
+            raise ValidationError("Username exist")
 
     def validate_email(self, email):
-        email = User.query.filter_by(email = email.data).first()
-        if email is not None:
-            return ValidationError("Email exist")
+        existing_user = User.query.filter_by(email = email.data).first()
+        if existing_user is not None:
+            raise ValidationError("Email exist")
 
 class product_form(FlaskForm):
     productname = StringField("Product name", validators=[DataRequired(), Length(max = 100)])

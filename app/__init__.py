@@ -1,8 +1,9 @@
-#File for the init the flask app
 from flask import Flask
 from app.extensions import db, login_manager
 from config import Config
 
+#init the flask app class, add up database and loginmanager to app
+#also add the blueprint made from the main_route to app
 def create_app():
     app = Flask(__name__)
     app.config.from_object(Config)

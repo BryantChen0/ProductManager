@@ -5,6 +5,7 @@ from app.models import User, Product
 from app.forms import login_form, register_form, product_form
 from urllib.parse import urlparse
 
+#blueprint class use for design how each request page logic.
 def main_routes():
     bp = Blueprint('main', __name__)
 
@@ -62,9 +63,9 @@ def main_routes():
         form = product_form()
         if form.validate_on_submit():
             product = Product(
-                name=form.productname.data,
+                productname=form.productname.data,
                 price=form.price.data,
-                description=form.description.data,  # 修正拼写错误
+                description=form.description.data,
                 stock=form.stock.data,
                 user_id=current_user.id
             )
@@ -77,13 +78,13 @@ def main_routes():
     @login_required
     def edit_product(id):
         product = Product.query.get_or_404(id)
-        if product.user_id != current_user.id and not current_user.is_admin:
+        if product.user_id != current_user.id:
             flash("you can't edit it")
             return redirect(url_for('main.products'))
 
         form = product_form(obj=product)
         if form.validate_on_submit():
-            product.name = form.productname.data
+            product.productname = form.productname.data
             product.price = form.price.data
             product.description = form.description.data
             product.stock = form.stock.data
@@ -96,7 +97,7 @@ def main_routes():
     @login_required
     def delete_product(id):
         product = Product.query.get_or_404(id)
-        if product.user_id != current_user.id and not current_user.is_admin:
+        if product.user_id != current_user.id:
             flash("you can't delete it")
             return redirect(url_for('main.products'))
 
